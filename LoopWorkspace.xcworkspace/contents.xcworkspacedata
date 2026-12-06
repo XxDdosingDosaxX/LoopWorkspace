@@ -79,6 +79,12 @@
       location = "group:Loop/Loop.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:LoopAlgorithm">
+   </FileRef>
+   <FileRef
+      location = "group:RoundWhiteDiscKit">
+   </FileRef>
+   <FileRef
       location = "group:LoopKit/LoopKit.xcodeproj">
    </FileRef>
    <FileRef
@@ -106,6 +112,9 @@
       location = "group:NightscoutService/NightscoutService.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:GlookoService/GlookoService.xcodeproj">
+   </FileRef>
+   <FileRef
       location = "group:TrueTime.swift/TrueTime.xcodeproj">
    </FileRef>
    <FileRef
@@ -128,6 +137,9 @@
    </FileRef>
    <FileRef
       location = "group:LibreTransmitter/LibreTransmitter.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:LibreLoop/LibreLoop.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:LoopSupport/LoopSupport.xcodeproj">
