@@ -117,15 +117,13 @@ platform :ios do
       targets: ["Loop Widget Extension"]
     )
 
-    # Add WatchWidget Extension target to the project
-    sh("cd #{GITHUB_WORKSPACE}/Loop && ruby Scripts/add_watch_widget_target.rb Loop.xcodeproj #{TEAMID}")
-
-    update_code_signing_settings(
-      path: "#{GITHUB_WORKSPACE}/Loop/Loop.xcodeproj",
-      profile_name: mapping["com.#{TEAMID}.loopkit.Loop.LoopWatch.GlucoseWidget"],
-      code_sign_identity: "iPhone Distribution",
-      targets: ["WatchWidget Extension"]
-    )
+    # The WidgetKit watch widget is left out of the build on purpose. watchOS rations widget reloads
+    # to about four an hour, and shipping any WidgetKit complication switches off the ClockKit
+    # complication, which reloads on every CGM reading. To bring the widget back, restore:
+    #   sh("cd #{GITHUB_WORKSPACE}/Loop && ruby Scripts/add_watch_widget_target.rb Loop.xcodeproj #{TEAMID}")
+    #   update_code_signing_settings(path: "#{GITHUB_WORKSPACE}/Loop/Loop.xcodeproj",
+    #     profile_name: mapping["com.#{TEAMID}.loopkit.Loop.LoopWatch.GlucoseWidget"],
+    #     code_sign_identity: "iPhone Distribution", targets: ["WatchWidget Extension"])
 
     gym(
       export_method: "app-store",
